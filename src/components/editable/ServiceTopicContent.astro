@@ -1,0 +1,106 @@
+---
+import { tinaField } from '@tinacms/astro/tina-field';
+import type { ServiceTopicQuery } from '../../../tina/__generated__/types';
+import { getEditorialList, getGlobalSettings } from '../../lib/tina-extended-data';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import CtaBand from '../CtaBand.astro';
+import FieldImage from '../FieldImage.astro';
+import Metrics from '../Metrics.astro';
+import WorkstreamGrid from '../WorkstreamGrid.astro';
+
+interface Props { data: ServiceTopicQuery['serviceTopic']; }
+const { data } = Astro.props;
+const settings = await getGlobalSettings();
+const parentService = (await getEditorialList('service')).find((service) => service.slug === data.parent);
+function present<T>(value: T | null): value is T { return value !== null; }
+const problem = data.problem!;
+const workstreams = data.workstreams!;
+const band = data.band;
+const approach = data.approach!;
+const results = data.results!;
+const faq = data.faq!;
+const cta = data.cta!;
+const cards = (problem.cards ?? []).filter(present);
+const workstreamItems = (workstreams.items ?? []).filter(present);
+const steps = (approach.steps ?? []).filter(present);
+const metrics = (results.metrics ?? []).filter(present);
+const faqItems = (faq.items ?? []).filter(present);
+const platforms = (band?.platforms ?? []).filter(present);
+const heroMedia = data.heroMedia ? { ...data.heroMedia, position: data.heroMedia.position ?? undefined } : undefined;
+const crumbs = [
+  { label: settings.labels.home, href: '/', editField: tinaField(settings.labels, 'home') },
+  { label: settings.navigation.services, href: '/services/', editField: tinaField(settings.navigation, 'services') },
+  ...(parentService ? [{ label: parentService.title, href: `/services/${parentService.slug}/`, editField: tinaField(parentService, 'title') }] : []),
+  { label: data.breadcrumbLabel, editField: tinaField(data, 'breadcrumbLabel') },
+];
+---
+
+<section class:list={['service-hero', { 'service-hero--with-media': heroMedia }]}>
+  <div class="service-hero__copy" data-reveal>
+    <Breadcrumbs items={crumbs} />
+    <p class="service-index" data-tina-field={tinaField(data, 'eyebrow')}>{data.eyebrow}</p>
+    <h1 data-tina-field={tinaField(data, 'title')}>{data.title}</h1>
+    <p class="service-hero__summary" data-tina-field={tinaField(data, 'summary')}>{data.summary}</p>
+    <div class="hero-actions">
+      <a class="button" href={data.primaryAction.href} data-tina-field={tinaField(data.primaryAction, 'label')}>{data.primaryAction.label}</a>
+      {data.secondaryAction && <a class="button button--outline" href={data.secondaryAction.href} data-tina-field={tinaField(data.secondaryAction, 'label')}>{data.secondaryAction.label}</a>}
+    </div>
+  </div>
+  {heroMedia && <FieldImage {...heroMedia} eager dataReveal editField={tinaField(data.heroMedia!, 'src')} />}
+</section>
+
+<section class="section section--paper"><div class="shell">
+  <div class="section__heading" data-reveal>
+    <h2 data-tina-field={tinaField(problem, 'heading')}>{problem.heading}</h2>
+    <p data-tina-field={tinaField(problem, 'description')}>{problem.description}</p>
+  </div>
+  <div class="problem-grid fm-problem-grid">
+    {cards.map((card) => (
+      <article class="problem-card" data-reveal>
+        <p class="problem-card__label" data-tina-field={tinaField(card, 'label')}>{card.label}</p>
+        <h3 data-tina-field={tinaField(card, 'title')}>{card.title}</h3>
+        <p data-tina-field={tinaField(card, 'copy')}>{card.copy}</p>
+      </article>
+    ))}
+  </div>
+</div></section>
+
+<section class="section"><div class="shell">
+  <div class="section__heading" data-reveal>
+    <h2 data-tina-field={tinaField(workstreams, 'heading')}>{workstreams.heading}</h2>
+    <p data-tina-field={tinaField(workstreams, 'description')}>{workstreams.description}</p>
+  </div>
+  <div data-tina-field={tinaField(workstreams, 'items')}><WorkstreamGrid items={workstreamItems} /></div>
+</div></section>
+
+{band && (
+  <section class="section section--paper"><div class="shell philosophy" data-reveal>
+    <p class="eyebrow" data-tina-field={tinaField(band, 'eyebrow')}>{band.eyebrow}</p>
+    <h2 data-tina-field={tinaField(band, 'heading')}>{band.heading}</h2>
+    <p data-tina-field={tinaField(band, 'description')}>{band.description}</p>
+    {platforms.length > 0 && <ul class="pill-list" aria-label="Platforms supported">{platforms.map((platform, index) => <li data-tina-field={tinaField(band, 'platforms', index)}>{platform}</li>)}</ul>}
+  </div></section>
+)}
+
+<section class="section" id="approach"><div class="shell approach-grid">
+  <div data-reveal>
+    <h2 data-tina-field={tinaField(approach, 'heading')}>{approach.heading}</h2>
+  </div>
+  <ol class="flow-list" data-reveal>
+    {steps.map((step, index) => <li><span class="flow-list__number">{String(index + 1).padStart(2, '0')}</span><div><h3 data-tina-field={tinaField(step, 'title')}>{step.title}</h3><p data-tina-field={tinaField(step, 'copy')}>{step.copy}</p></div></li>)}
+  </ol>
+</div></section>
+
+<section class="section section--paper"><div class="shell service-results">
+  <div class="service-results__metrics" data-reveal>
+    <h2 data-tina-field={tinaField(results, 'heading')}>{results.heading}</h2>
+    <div data-tina-field={tinaField(results, 'metrics')}><Metrics items={metrics} note={results.note ?? undefined} noteField={tinaField(results, 'note')} /></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="shell">
+  <div class="section__heading" data-reveal><h2 data-tina-field={tinaField(faq, 'heading')}>{faq.heading}</h2></div>
+  <div data-tina-field={tinaField(faq, 'items')}><WorkstreamGrid items={faqItems} /></div>
+</div></section>
+
+<CtaBand editFields={{title:tinaField(cta,'title'),description:tinaField(cta,'description'),label:tinaField(cta,'label'),href:tinaField(cta,'href')}} title={cta.title} description={cta.description} href={cta.href} label={cta.label} />

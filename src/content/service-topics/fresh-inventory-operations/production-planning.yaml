@@ -1,0 +1,76 @@
+parent: fresh-inventory-operations
+slug: production-planning
+title: Fresh Production Planning Implementation & Adoption
+metaTitle: Fresh Production Planning Implementation & Adoption | tSCG
+metaDescription: We help grocers make their production planning system work in deli, bakery and prepared foods, cutting shrink and lifting fresh sales.
+breadcrumbLabel: Fresh Production Planning
+eyebrow: AISLE 02 · Fresh Production Planning
+summary: Your production planning system already knows what deli, bakery, and prepared foods should make. We make sure your stores actually make it — every shift, every store.
+primaryAction:
+  label: Talk to Us About Production Planning
+  href: /contact-us/
+secondaryAction:
+  label: See How We Work
+  href: '#approach'
+problem:
+  heading: The plan prints. The case still gets filled from memory.
+  description: Production planning tools forecast demand down to the item. But if the associate doesn’t trust the number, the plan sits on the counter and yesterday’s quantities get made again. That is where shrink and lost sales live.
+  cards:
+    - label: The Adoption Gap
+      title: The plan is generated. Nobody works from it.
+      copy: The system did its job. The department never built the habit of opening the plan before the first batch.
+    - label: The Trust Gap
+      title: Bad item data, so the forecast gets overridden.
+      copy: Wrong yields, stale recipes and missing items teach associates to ignore the number — and the overrides train the forecast wrong.
+    - label: The ROI Gap
+      title: The shrink savings stayed in the business case.
+      copy: Compliance dashboards look green while waste and out-of-stocks in the case stay flat. That is not a software miss.
+workstreams:
+  heading: What we do in fresh production
+  description: Five workstreams across deli, bakery, prepared foods, meat and seafood, applied to the gap your diagnostic actually finds.
+  items:
+    - title: Plan-to-Floor Workflow
+      description: When the plan is opened, who owns it, and how each batch gets made, checked and recorded across the day.
+    - title: Recipes, Yields & Item Setup
+      description: Clean the item data the forecast depends on, so the plan is right before anyone is asked to follow it.
+    - title: Forecast Trust & Override Discipline
+      description: Clear rules for when a manager should adjust the plan, and a feedback loop so good overrides improve the forecast.
+    - title: Production Aligned to Labor
+      description: Sync the production plan with the schedule, so the hours are there when the batches need to be made.
+    - title: Accountability That Holds
+      description: District-owned follow-up, dashboards that track waste and in-stock, not just plan compliance, and escalation when it slips.
+band:
+  eyebrow: Vendor-agnostic
+  heading: We work with the production planning platform you already bought.
+  description: We don’t sell software. Our job is making the investment you made pay off in the case.
+approach:
+  heading: Diagnose it. Prove it. Then scale it.
+  steps:
+    - title: Diagnose the real gap
+      copy: In the department, at the support center. Plan usage, item data, override patterns and waste — what is actually broken and who owns it.
+    - title: Prove the standard
+      copy: Build the production routine in a model store, then validate it in learning-center stores until departments run it without us.
+    - title: Scale through the field
+      copy: Peer-to-peer rollout, district-owned, with dashboards and escalation so it holds after the visit.
+results:
+  heading: Results
+  metrics:
+    - value: 2–6%
+      label: Typical total store sales gains from fresh and inventory execution programs
+  note: Ranges reflect typical results across tSCG's engagement history, not a single client.
+faq:
+  heading: Production planning questions
+  items:
+    - title: What does a production planning consultant do?
+      description: We install the routines, item data and accountability that turn a production forecast into what actually gets made in each department — and we measure the result in shrink and sales.
+    - title: Do you sell production planning software?
+      description: No. We are vendor-agnostic and work with the platform you already have, or help you get ready before a new one goes live.
+    - title: Which departments do you cover?
+      description: Deli, bakery, prepared foods, meat and seafood — anywhere product is made in-store against a plan.
+    - title: How does an engagement start?
+      description: With a diagnostic in your stores and support center. It tells us which drivers apply to you before any number goes into a proposal.
+cta:
+  title: Production planning is live, but waste hasn’t moved?
+  description: That gap is exactly the conversation we’re built for.
+  href: /contact-us/
+  label: Start the Conversation

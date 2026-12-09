@@ -27,6 +27,8 @@ export function buildStructuredData({origin,path,title,description,image,organiz
   graph[2].mainEntity={'@id':url+'#service'};
   graph.push({'@type':'Service','@id':url+'#service',name:record.title||title,description:record.summary||description,url,provider:{'@id':orgId},mainEntityOfPage:{'@id':pageId}});
  }
+ const faq=(kind==='service'?record.faq?.items:undefined)?.filter((item:RecordData)=>item?.title&&item?.description);
+ if(faq?.length) graph.push({'@type':'FAQPage','@id':url+'#faq',mainEntity:faq.map((item:RecordData)=>({'@type':'Question',name:item.title,acceptedAnswer:{'@type':'Answer',text:item.description}}))});
  if((kind==='article'||kind==='report')&&!record.draft){
   const entity:RecordData={'@type':kind==='report'?'DigitalDocument':'BlogPosting','@id':url+'#content',headline:record.title||title,name:record.title||title,description:record.excerpt||description,url,mainEntityOfPage:{'@id':pageId},publisher:{'@id':orgId},...(image?{image:[absoluteUrl(image,origin)]}:{})};
   if(author) entity.author={'@type':'Person',name:author.name,url:absoluteUrl(author.route,origin)};

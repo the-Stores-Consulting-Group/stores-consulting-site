@@ -362,6 +362,125 @@ export default defineConfig({
           { type: 'object', name: 'supportingMedia', label: 'Supporting image', fields: imageFields },
         ],
       },
+      {
+        name: 'serviceTopic',
+        label: 'Service topic pages',
+        path: 'src/content/service-topics',
+        format: 'yaml',
+        yamlMaxLineWidth: -1,
+        ui: {
+          allowedActions: { create: false, delete: false },
+          filename: { readonly: true },
+          // Topic files live in a folder named for their parent service: <parent>/<topic>.yaml.
+          router: ({ document }) => `/services/${document._sys.breadcrumbs.join('/')}/`,
+        },
+        fields: [
+          hiddenString('parent'),
+          hiddenString('slug'),
+          { type: 'string', name: 'title', label: 'Page heading (H1)', required: true, isTitle: true },
+          { type: 'string', name: 'metaTitle', label: 'Search result title', description: 'Shown as the browser tab and search title. Aim for 60 characters or fewer. Leave blank to use the page heading plus the site name.' },
+          { type: 'string', name: 'metaDescription', label: 'Search result description', required: true, ui: { component: 'textarea' }, description: 'Aim for 155 characters or fewer.' },
+          { type: 'string', name: 'breadcrumbLabel', label: 'Breadcrumb label', required: true },
+          { type: 'string', name: 'eyebrow', label: 'Orientation label', required: true },
+          { type: 'string', name: 'summary', label: 'Introduction', required: true, ui: { component: 'textarea' } },
+          { type: 'object', name: 'primaryAction', label: 'Primary button', required: true, fields: actionFields },
+          { type: 'object', name: 'secondaryAction', label: 'Secondary button', fields: actionFields },
+          {
+            type: 'object', name: 'problem', label: 'Problem section', required: true,
+            fields: [
+              { type: 'string', name: 'heading', label: 'Heading', required: true },
+              { type: 'string', name: 'description', label: 'Description', required: true, ui: { component: 'textarea' } },
+              {
+                type: 'object', name: 'cards', label: 'Gap cards', list: true,
+                ui: { itemProps: (item) => ({ label: item?.label || 'Gap' }) },
+                fields: [
+                  { type: 'string', name: 'label', label: 'Label', required: true },
+                  { type: 'string', name: 'title', label: 'Title', required: true },
+                  { type: 'string', name: 'copy', label: 'Description', required: true, ui: { component: 'textarea' } },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'object', name: 'workstreams', label: 'Workstreams', required: true,
+            fields: [
+              { type: 'string', name: 'heading', label: 'Heading', required: true },
+              { type: 'string', name: 'description', label: 'Description', required: true, ui: { component: 'textarea' } },
+              {
+                type: 'object', name: 'items', label: 'Workstreams', list: true,
+                ui: { itemProps: (item) => ({ label: item?.title || 'Workstream' }) },
+                fields: [
+                  { type: 'string', name: 'title', label: 'Title', required: true },
+                  { type: 'string', name: 'description', label: 'Description', required: true, ui: { component: 'textarea' } },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'object', name: 'band', label: 'Vendor-agnostic band',
+            fields: [
+              { type: 'string', name: 'eyebrow', label: 'Orientation label', required: true },
+              { type: 'string', name: 'heading', label: 'Heading', required: true },
+              { type: 'string', name: 'description', label: 'Description', required: true, ui: { component: 'textarea' } },
+              { type: 'string', name: 'platforms', label: 'Platforms we have supported', list: true, description: 'List only platforms tSCG has actually implemented. Leave empty to hide the list.' },
+            ],
+          },
+          {
+            type: 'object', name: 'approach', label: 'Approach steps', required: true,
+            fields: [
+              { type: 'string', name: 'heading', label: 'Heading', required: true },
+              {
+                type: 'object', name: 'steps', label: 'Steps', list: true,
+                ui: { itemProps: (item) => ({ label: item?.title || 'Step' }) },
+                fields: [
+                  { type: 'string', name: 'title', label: 'Title', required: true },
+                  { type: 'string', name: 'copy', label: 'Description', required: true, ui: { component: 'textarea' } },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'object', name: 'results', label: 'Results', required: true,
+            fields: [
+              { type: 'string', name: 'heading', label: 'Heading', required: true },
+              {
+                type: 'object', name: 'metrics', label: 'Metrics', list: true,
+                ui: { itemProps: (item) => ({ label: item?.value || 'Metric' }) },
+                fields: [
+                  { type: 'string', name: 'value', label: 'Value', required: true },
+                  { type: 'string', name: 'label', label: 'Label', required: true },
+                ],
+              },
+              { type: 'string', name: 'note', label: 'Metrics note', ui: { component: 'textarea' } },
+            ],
+          },
+          {
+            type: 'object', name: 'faq', label: 'Questions', required: true,
+            fields: [
+              { type: 'string', name: 'heading', label: 'Heading', required: true },
+              {
+                type: 'object', name: 'items', label: 'Questions and answers', list: true,
+                description: 'These also feed the page FAQ structured data, so answers must match the visible text.',
+                ui: { itemProps: (item) => ({ label: item?.title || 'Question' }) },
+                fields: [
+                  { type: 'string', name: 'title', label: 'Question', required: true },
+                  { type: 'string', name: 'description', label: 'Answer', required: true, ui: { component: 'textarea' } },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'object', name: 'cta', label: 'Closing call to action', required: true,
+            fields: [
+              { type: 'string', name: 'title', label: 'Heading', required: true },
+              { type: 'string', name: 'description', label: 'Description', required: true, ui: { component: 'textarea' } },
+              { type: 'string', name: 'label', label: 'Button label', required: true },
+              { type: 'string', name: 'href', label: 'Button destination', required: true },
+            ],
+          },
+          { type: 'object', name: 'heroMedia', label: 'Hero image', description: 'Optional. Add only an approved image; the page is complete without one.', fields: imageFields },
+        ],
+      },
     ] satisfies Collection[]).map(withSharing),
   },
 });

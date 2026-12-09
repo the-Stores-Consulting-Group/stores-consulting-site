@@ -15,13 +15,15 @@ import type {
   ContactPageQuery,
   HomepageQuery,
   ServiceQuery,
+  ServiceTopicQuery,
   ServicesPageQuery,
 } from '../../tina/__generated__/types';
 import ContactPageContent from '../components/editable/ContactPageContent.astro';
 import HomepageContent from '../components/editable/HomepageContent.astro';
+import ServiceTopicContent from '../components/editable/ServiceTopicContent.astro';
 import ServicePageContent from '../components/editable/ServicePageContent.astro';
 import ServicesIndexContent from '../components/editable/ServicesIndexContent.astro';
-import { getContactPage, getHomepage, getService, getServicesPage } from './tina-data';
+import { getContactPage, getHomepage, getService, getServiceTopic, getServicesPage } from './tina-data';
 
 export const tinaIslands: IslandRegistry = {
   globalHeader: {fetch:()=>getGlobalSettings(),component:HeaderContent,wrapper:{tag:'div',className:'tina-chrome'},propsFromData:(settings,params)=>({settings,activeSection:params.get('activeSection')||undefined,currentPath:params.get('currentPath')})},
@@ -69,6 +71,14 @@ export const tinaIslands: IslandRegistry = {
     wrapper: { tag: 'div', className: 'service-page' },
     propsFromData: (result) => ({
       data: (result as QueryResult<ServiceQuery>).data.service,
+    }),
+  },
+  serviceTopic: {
+    fetch: (_request, params) => getServiceTopic(params.get('parent') ?? '', params.get('slug') ?? ''),
+    component: ServiceTopicContent,
+    wrapper: { tag: 'div', className: 'service-page' },
+    propsFromData: (result) => ({
+      data: (result as QueryResult<ServiceTopicQuery>).data.serviceTopic,
     }),
   },
 };

@@ -50,6 +50,36 @@ const services = defineCollection({
   }),
 });
 
+const topicAction = z.object({ label: z.string(), href: z.string() });
+const serviceTopics = defineCollection({
+  loader: glob({ pattern: '**/*.{yaml,yml}', base: './src/content/service-topics' }),
+  schema: z.object({
+    seo: sharingSchema,
+    parent: z.string(),
+    slug: z.string(),
+    title: z.string(),
+    metaTitle: z.string().nullish(),
+    metaDescription: z.string(),
+    breadcrumbLabel: z.string(),
+    eyebrow: z.string(),
+    summary: z.string(),
+    primaryAction: topicAction,
+    secondaryAction: topicAction.nullish(),
+    problem: z.object({
+      heading: z.string(),
+      description: z.string(),
+      cards: z.array(z.object({ label: z.string(), title: z.string(), copy: z.string() })).min(1),
+    }),
+    workstreams: z.object({ heading: z.string(), description: z.string(), items: z.array(workstream).min(1) }),
+    band: z.object({ eyebrow: z.string(), heading: z.string(), description: z.string(), platforms: z.array(z.string()).nullish() }).nullish(),
+    approach: z.object({ heading: z.string(), steps: z.array(z.object({ title: z.string(), copy: z.string() })).min(1) }),
+    results: z.object({ heading: z.string(), metrics: z.array(metric).min(1), note: z.string().nullish() }),
+    faq: z.object({ heading: z.string(), items: z.array(workstream).min(1) }),
+    cta: z.object({ title: z.string(), description: z.string(), href: z.string(), label: z.string() }),
+    heroMedia: contentImage.optional(),
+  }),
+});
+
 const people = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/people' }),
   schema: z.object({
@@ -170,7 +200,7 @@ const homepage = z.object({
     headline: z.string(),
     emphasis: z.string(),
     description: z.string(),
-    primaryAction: action,
+    primaryAction: topicAction,
     secondaryAction: action,
     image: contentImage,
   }),
@@ -242,4 +272,4 @@ const sitePages = defineCollection({
 const marketing = defineCollection({loader: glob({pattern: '**/*.yaml', base: './src/content/marketing'}), schema: marketingSchema});
 
 const settings = defineCollection({loader: glob({pattern:'global.yaml',base:'./src/content/settings'}),schema:z.object({business:businessSchema,sharing:sharingSchema,labels:z.record(z.string(),z.string()),navigation:z.record(z.string(),z.string()),footer:z.object({services:z.string(),company:z.string(),explore:z.string(),organization:z.string(),location:z.string()}),cta:z.object({title:z.string(),description:z.string(),href:z.string().startsWith('/'),label:z.string()})})});
-export const collections = { settings, marketing, services, people, clients, posts, 'legacy-pages': legacyPages, categories, authors, 'site-pages': sitePages };
+export const collections = { settings, marketing, services, serviceTopics, people, clients, posts, 'legacy-pages': legacyPages, categories, authors, 'site-pages': sitePages };

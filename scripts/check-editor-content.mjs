@@ -46,6 +46,12 @@ for(const file of await readdir('src/content/services')) {
 const routes=new Map();
 const explicit=new Set(['/','/about/','/approach/','/results/','/clients/','/services/','/contact-us/','/insights/','/styleguide/','/404/','/admin/','/feed/','/robots.txt','/api/contact']);
 for(const file of await readdir('src/content/services')) { const data = parse(await readFile('src/content/services/'+file,'utf8')); explicit.add(`/services/${data.slug}/`); }
+for(const parent of await readdir('src/content/service-topics')) for(const file of await readdir('src/content/service-topics/'+parent)) {
+ const data = parse(await readFile(`src/content/service-topics/${parent}/${file}`,'utf8'));
+ if(data.parent!==parent||file!==`${data.slug}.yaml`)errors.push(`service-topics/${parent}/${file}: parent and slug must match the folder and filename`);
+ if(!servicePaths.has(`/services/${data.parent}/`))errors.push(`service-topics/${parent}/${file}: unknown parent service ${data.parent}`);
+ explicit.add(`/services/${data.parent}/${data.slug}/`);
+}
 for(const group of ['posts','clients','authors','categories','legacy-pages'])for(const {file,data} of documents[group]) {
  if(group==='legacy-pages'&&explicit.has(data.route))continue;
  if(group==='posts'&&data.draft)continue;

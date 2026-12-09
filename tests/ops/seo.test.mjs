@@ -15,6 +15,11 @@ test('structured data links the actual publisher, author, canonical and breadcru
  assert(!buildStructuredData({...base,kind:'article',record:{draft:true}})['@graph'].some(x=>x['@type']==='BlogPosting'));
  const service=buildStructuredData({...base,kind:'service',record:{title:'Service',summary:'Actual service'}})['@graph'].at(-1);
  assert.equal(service.provider['@id'],'https://example.com/#organization');
+ const topic=buildStructuredData({...base,kind:'service',record:{title:'Topic',faq:{items:[{title:'Q one?',description:'A one.'},{title:'',description:'Dropped'}]}}})['@graph'];
+ const faq=topic.find(x=>x['@type']==='FAQPage');
+ assert.deepEqual(faq.mainEntity.map(q=>[q.name,q.acceptedAnswer.text]),[['Q one?','A one.']]);
+ assert(!buildStructuredData({...base,kind:'service',record:{title:'Service'}})['@graph'].some(x=>x['@type']==='FAQPage'));
+ assert(!buildStructuredData({...base,kind:'article',record:{faq:{items:[{title:'Q',description:'A'}]}}})['@graph'].some(x=>x['@type']==='FAQPage'));
 });
 test('JSON-LD serialization cannot break out into executable HTML',()=>{
  const data={name:'</script><script>alert(1)</script>\u2028&'};
