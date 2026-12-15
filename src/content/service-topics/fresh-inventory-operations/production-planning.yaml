@@ -22,9 +22,9 @@ problem:
     - label: Implementation
       title: You've selected a tool, but now you need help with the implementation.
       copy: A successful implementation ensures you get the ROI that you were promised. We've done plenty of implementations and can help you avoid many of the common pitfalls retailers make, or worse... A second implementation due to a failed first attempt.
-    - label: The ROI Gap
-      title: The shrink savings stayed in the business case.
-      copy: Compliance dashboards look green while waste and out-of-stocks in the case stay flat. That is not a software miss.
+    - label: Not Seeing the ROI
+      title: You implemented your tool, but you still aren't seeing the ROI.
+      copy: The tool was implemented, the reporting signals the tool is in use, but you still aren't seeing the benefit hit your P&L. That is not a software miss, that is a training and execution problem.
 workstreams:
   heading: What we do in fresh production
   description: Five workstreams across deli, bakery, prepared foods, meat and seafood, applied to the gap your diagnostic actually finds.
