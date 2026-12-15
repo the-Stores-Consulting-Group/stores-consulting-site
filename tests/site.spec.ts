@@ -5,6 +5,7 @@ const coreRoutes = [
   '/', '/about/', '/approach/', '/results/', '/clients/', '/services/',
   '/services/shrink-profit-recovery/', '/services/fresh-inventory-operations/',
   '/services/workforce-store-execution/', '/services/technology-adoption-change-management/',
+  '/services/fresh-inventory-operations/production-planning/',
   '/contact-us/', '/insights/', '/styleguide/',
   '/category/blog/', '/author/admin/', '/project/kroger/', '/case-studies/', '/improving-loss-prevention-strategies/',
 ];

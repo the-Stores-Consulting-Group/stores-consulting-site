@@ -15,6 +15,9 @@ interface Props {
   author?: {name:string;route:string};
   breadcrumbParent?: 'services'|'blog'|'clients'|'home';
   title: string;
+  metaTitle?: string | null;
+  breadcrumbLabel?: string;
+  breadcrumbTrail?: {name:string;path:string}[];
   description: string;
   canonicalPath?: string;
   image?: string;
@@ -25,6 +28,9 @@ interface Props {
 
 const {
   title,
+  metaTitle,
+  breadcrumbLabel,
+  breadcrumbTrail = [],
   description,
   canonicalPath = Astro.url.pathname,
   image,
@@ -37,13 +43,14 @@ const settings=await getGlobalSettings();
 const contact=(await getContactMetadata()).data.contactPage;
 const siteName=settings.footer.organization;
 const titleCandidate = title === siteName ? title : `${title} | ${siteName}`;
-const pageTitle = titleCandidate.length > 62 ? `${titleCandidate.slice(0, 61).trimEnd()}…` : titleCandidate;
+// An editor-written search title is used verbatim; derived titles are capped so they are not cut mid-word by search engines.
+const pageTitle = metaTitle?.trim() || (titleCandidate.length > 62 ? `${titleCandidate.slice(0, 61).trimEnd()}…` : titleCandidate);
 const canonical = new URL(canonicalPath, Astro.site || Astro.url.origin);
 const selectedImage=seo?.image || image || settings.sharing?.image || '/assets/brand/social-card.png';
 const socialAlt=seo?.image ? (seo.alt||title) : image ? (record?.featuredAlt||title) : (settings.sharing?.alt||siteName);
 const socialImage = new URL(selectedImage, Astro.site || Astro.url.origin);
 const parent=breadcrumbParent && breadcrumbParent!=='home' ? {name:settings.navigation[breadcrumbParent],path:breadcrumbParent==='blog'?'/insights/':`/${breadcrumbParent}/`} : undefined;
-const breadcrumbs=breadcrumbParent ? [{name:settings.labels.home,path:'/'},...(parent?[parent]:[]),{name:title,path:canonicalPath}] : [];
+const breadcrumbs=breadcrumbParent ? [{name:settings.labels.home,path:'/'},...(parent?[parent]:[]),...breadcrumbTrail,{name:breadcrumbLabel||title,path:canonicalPath}] : [];
 const structuredData=noindex ? undefined : buildStructuredData({origin:canonical.origin,path:canonicalPath,title,description,image:socialImage.href,organization:siteName,email:contact.details!.email,business:settings.business,kind:schemaKind,record,author,breadcrumbs});
 ---
 

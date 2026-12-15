@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import ServiceTopicContent from '../../../components/editable/ServiceTopicContent.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getEditorialList } from '../../../lib/tina-extended-data';
+import { getServiceTopic } from '../../../lib/tina-data';
+import { tinaIslands } from '../../../lib/tina-islands';
+
+export async function getStaticPaths() {
+  return (await getCollection('serviceTopics')).map((topic) => ({
+    params: { parent: topic.data.parent, slug: topic.data.slug },
+    props: { parent: topic.data.parent, slug: topic.data.slug },
+  }));
+}
+
+const { parent, slug } = Astro.props;
+const topic = await getServiceTopic(parent, slug);
+const data = topic.data.serviceTopic;
+const parentService = (await getEditorialList('service')).find((service) => service.slug === parent);
+const trail = parentService ? [{ name: parentService.title, path: `/services/${parent}/` }] : [];
+---
+
+<BaseLayout schemaKind="service" record={data} breadcrumbParent="services" breadcrumbTrail={trail} breadcrumbLabel={data.breadcrumbLabel} seo={data.seo} title={data.title} metaTitle={data.metaTitle} description={data.metaDescription} canonicalPath={`/services/${parent}/${slug}/`} navSection="services">
+  <TinaIsland name="serviceTopic" wrapper={tinaIslands.serviceTopic.wrapper} params={{ parent, slug }} primary>
+    <ServiceTopicContent data={data} />
+  </TinaIsland>
+</BaseLayout>

@@ -9,6 +9,7 @@ Tina edits the same Git-backed content records used by the Astro build. Their te
 | Homepage | Copy, actions, evidence, metrics and images |
 | About, Approach, Results, Clients and Blog index | Page/search copy, existing section content, methodology steps, results lists and the clients page photograph |
 | Services Index and Services | Introduction, all four service pages, workstreams, metrics, images and closing CTAs |
+| Service topic pages | Child pages under a service, such as Fresh Production Planning: headings, gap cards, workstreams, vendor-agnostic band, approach steps, results, questions, search title/description and closing CTA. The page is live at `/services/<service>/<topic>/` and is not listed in navigation or service cards |
 | Contact Page | Public contact details, introduction, form labels and messages |
 | People & bios | Names, roles, team groups, bios, optional portraits; new people can be added |
 | Blog posts | Titles, excerpts, dates, author/category associations, body and featured images; new posts can be added |
@@ -144,7 +145,7 @@ Open **Site settings** for **Business profile (structured data)** and **Default 
 
 Every public page record has **Social sharing** with an optional image and image description. Image priority is page override → article featured image (for posts) → site default. Leave an override blank to inherit the fallback. Use descriptive alt text and a landscape image, ideally 1200 × 630. Existing page title/search-description fields also feed social titles/descriptions.
 
-The site generates Organization, WebSite and WebPage JSON-LD, plus matching breadcrumbs, Service data and BlogPosting data for written articles. PDF reports use DigitalDocument. Video pages retain WebPage/breadcrumb data; no video rich-result claims are generated without complete video-specific metadata. Draft posts have no public page, and noindex/system pages omit structured data. Layout and raw schema templates stay code-owned; editors update normal fields rather than JSON.
+The site generates Organization, WebSite and WebPage JSON-LD, plus matching breadcrumbs, Service data (plus FAQPage data built from a topic page's visible questions) and BlogPosting data for written articles. PDF reports use DigitalDocument. Video pages retain WebPage/breadcrumb data; no video rich-result claims are generated without complete video-specific metadata. Draft posts have no public page, and noindex/system pages omit structured data. Layout and raw schema templates stay code-owned; editors update normal fields rather than JSON.
 
 SEO head tags, schema and the web manifest update after Save and a successful deployment. They are not an unsaved visual-preview panel. Check the public page's source or a structured-data validator after publication. Correct markup does not guarantee a search feature.
 
