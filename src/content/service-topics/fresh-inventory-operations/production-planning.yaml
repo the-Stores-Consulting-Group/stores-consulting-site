@@ -19,9 +19,9 @@ problem:
     - label: Tool Selection
       title: You decided you need a tool. We can assist.
       copy: We've worked almost every tool on the market. We can give an unbiased opinion of the positives and negatives of each. When the time comes, we can assist with putting together an RFP.
-    - label: The Trust Gap
-      title: Bad item data, so the forecast gets overridden.
-      copy: Wrong yields, stale recipes and missing items teach associates to ignore the number — and the overrides train the forecast wrong.
+    - label: Implementation
+      title: You've selected a tool, but now you need help with the implementation.
+      copy: A successful implementation ensures you get the ROI that you were promised. We've done plenty of implementations and can help you avoid many of the common pitfalls retailers make, or worse... A second implementation due to a failed first attempt.
     - label: The ROI Gap
       title: The shrink savings stayed in the business case.
       copy: Compliance dashboards look green while waste and out-of-stocks in the case stay flat. That is not a software miss.
