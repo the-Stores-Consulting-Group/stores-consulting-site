@@ -16,9 +16,9 @@ problem:
   heading: Wherever you are in your Production Planning journey, we can help.
   description: Whether you would like help selecting the right tool for your operation, assistance rolling it out, or need to revisit the implementation, tSCG is here to make sure that you achieve the ROI you were promised.
   cards:
-    - label: The Adoption Gap
-      title: The plan is generated. Nobody works from it.
-      copy: The system did its job. The department never built the habit of opening the plan before the first batch.
+    - label: Tool Selection
+      title: You decided you need a tool. We can assist.
+      copy: We've worked almost every tool on the market. We can give an unbiased opinion of the positives and negatives of each. When the time comes, we can assist with putting together an RFP.
     - label: The Trust Gap
       title: Bad item data, so the forecast gets overridden.
       copy: Wrong yields, stale recipes and missing items teach associates to ignore the number — and the overrides train the forecast wrong.
