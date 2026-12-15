@@ -27,18 +27,18 @@ problem:
       copy: The tool was implemented, the reporting signals the tool is in use, but you still aren't seeing the benefit hit your P&L. That is not a software miss, that is a training and execution problem.
 workstreams:
   heading: What we do in fresh production
-  description: Five workstreams across deli, bakery, prepared foods, meat and seafood, applied to the gap your diagnostic actually finds.
+  description: Five workstreams across bakery, deli, prepared foods, meat and seafood applied to the gap your diagnostic actually finds.
   items:
     - title: Plan-to-Floor Workflow
       description: When the plan is opened, who owns it, and how each batch gets made, checked and recorded across the day.
     - title: Recipes, Yields & Item Setup
       description: Clean the item data the forecast depends on, so the plan is right before anyone is asked to follow it.
     - title: Forecast Trust & Override Discipline
-      description: Clear rules for when a manager should adjust the plan, and a feedback loop so good overrides improve the forecast.
-    - title: Production Aligned to Labor
-      description: Sync the production plan with the schedule, so the hours are there when the batches need to be made.
+      description: Instilling a data driven culture designed to drive more accurate decision making, as well as clear rules for when a manager should adjust the plan, and a feedback loop so good overrides are taken into account to improve the forecast.
+    - title: Aligning Labor and Production
+      description: Sync the production plan with the schedule, so the hours are there when the batches need to be made to drive freshness and customer service.
     - title: Accountability That Holds
-      description: District-owned follow-up, dashboards that track waste and in-stock, not just plan compliance, and escalation when it slips.
+      description: Dashboards that track waste and in-stock, not just plan compliance, clear escalation paths when it slips, and district-owned follow-up to get back on track.
 band:
   eyebrow: Vendor-agnostic
   heading: We work with the production planning platform you already bought.
