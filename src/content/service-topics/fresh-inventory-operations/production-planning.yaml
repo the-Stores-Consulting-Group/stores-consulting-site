@@ -11,7 +11,7 @@ primaryAction:
   href: /contact-us/
 secondaryAction:
   label: See How We Work
-  href: '#approach'
+  href: '#workstreams'
 problem:
   heading: Wherever you are in your Production Planning journey, we can help.
   description: Whether you would like help selecting the right tool for your operation, assistance rolling it out, or need to revisit the implementation, tSCG is here to make sure that you achieve the ROI you were promised.
@@ -43,15 +43,6 @@ band:
   eyebrow: Vendor-agnostic
   heading: We work with the production planning platform you already bought.
   description: We don’t sell software. Our job is making the investment you made pay off in the case.
-approach:
-  heading: Diagnose it. Prove it. Then scale it.
-  steps:
-    - title: Diagnose the real gap
-      copy: In the department, at the support center. Plan usage, item data, override patterns and waste — what is actually broken and who owns it.
-    - title: Prove the standard
-      copy: Build the production routine in a model store, then validate it in learning-center stores until departments run it without us.
-    - title: Scale through the field
-      copy: Peer-to-peer rollout, district-owned, with dashboards and escalation so it holds after the visit.
 results:
   heading: Results
   metrics:

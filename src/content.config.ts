@@ -72,7 +72,7 @@ const serviceTopics = defineCollection({
     }),
     workstreams: z.object({ heading: z.string(), description: z.string(), items: z.array(workstream).min(1) }),
     band: z.object({ eyebrow: z.string(), heading: z.string(), description: z.string(), platforms: z.array(z.string()).nullish() }).nullish(),
-    approach: z.object({ heading: z.string(), steps: z.array(z.object({ title: z.string(), copy: z.string() })).min(1) }),
+    approach: z.object({ heading: z.string(), steps: z.array(z.object({ title: z.string(), copy: z.string() })).min(1) }).nullish(),
     results: z.object({ heading: z.string(), metrics: z.array(metric).min(1), note: z.string().nullish() }),
     faq: z.object({ heading: z.string(), items: z.array(workstream).min(1) }),
     cta: z.object({ title: z.string(), description: z.string(), href: z.string(), label: z.string() }),

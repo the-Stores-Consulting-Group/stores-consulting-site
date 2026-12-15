@@ -426,7 +426,7 @@ export default defineConfig({
             ],
           },
           {
-            type: 'object', name: 'approach', label: 'Approach steps', required: true,
+            type: 'object', name: 'approach', label: 'Approach steps',
             fields: [
               { type: 'string', name: 'heading', label: 'Heading', required: true },
               {

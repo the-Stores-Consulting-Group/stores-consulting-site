@@ -16,13 +16,13 @@ function present<T>(value: T | null): value is T { return value !== null; }
 const problem = data.problem!;
 const workstreams = data.workstreams!;
 const band = data.band;
-const approach = data.approach!;
+const approach = data.approach;
 const results = data.results!;
 const faq = data.faq!;
 const cta = data.cta!;
 const cards = (problem.cards ?? []).filter(present);
 const workstreamItems = (workstreams.items ?? []).filter(present);
-const steps = (approach.steps ?? []).filter(present);
+const steps = (approach?.steps ?? []).filter(present);
 const metrics = (results.metrics ?? []).filter(present);
 const faqItems = (faq.items ?? []).filter(present);
 const platforms = (band?.platforms ?? []).filter(present);
@@ -65,7 +65,7 @@ const crumbs = [
   </div>
 </div></section>
 
-<section class="section"><div class="shell">
+<section class="section" id="workstreams"><div class="shell">
   <div class="section__heading" data-reveal>
     <h2 data-tina-field={tinaField(workstreams, 'heading')}>{workstreams.heading}</h2>
     <p data-tina-field={tinaField(workstreams, 'description')}>{workstreams.description}</p>
@@ -82,14 +82,16 @@ const crumbs = [
   </div></section>
 )}
 
-<section class="section" id="approach"><div class="shell approach-grid">
-  <div data-reveal>
-    <h2 data-tina-field={tinaField(approach, 'heading')}>{approach.heading}</h2>
-  </div>
-  <ol class="flow-list" data-reveal>
-    {steps.map((step, index) => <li><span class="flow-list__number">{String(index + 1).padStart(2, '0')}</span><div><h3 data-tina-field={tinaField(step, 'title')}>{step.title}</h3><p data-tina-field={tinaField(step, 'copy')}>{step.copy}</p></div></li>)}
-  </ol>
-</div></section>
+{approach && (
+  <section class="section" id="approach"><div class="shell approach-grid">
+    <div data-reveal>
+      <h2 data-tina-field={tinaField(approach, 'heading')}>{approach.heading}</h2>
+    </div>
+    <ol class="flow-list" data-reveal>
+      {steps.map((step, index) => <li><span class="flow-list__number">{String(index + 1).padStart(2, '0')}</span><div><h3 data-tina-field={tinaField(step, 'title')}>{step.title}</h3><p data-tina-field={tinaField(step, 'copy')}>{step.copy}</p></div></li>)}
+    </ol>
+  </div></section>
+)}
 
 <section class="section section--paper"><div class="shell service-results">
   <div class="service-results__metrics" data-reveal>
